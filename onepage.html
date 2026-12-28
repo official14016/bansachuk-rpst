@@ -163,6 +163,7 @@
   <main id="a4Canvas" class="a4-sheet"></main>
 
   <script>
+    const DRIVE_PROXY_URL = 'https://script.google.com/macros/s/AKfycby005UjW4qkTK5KHfeFYGWQ280NQ8iAOFr5x9K9ax-jd6TU1ps0VB9r9f8lYOV2D57KRw/exec';
     const DEFAULT_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSvG6qYiT_uew7Sn0cgOzlehybnTVhRw4QYJ_GPgNgyOIMjdVIa4WpqGdM1F4MUXEZpCHMWotz6mIMv/pub?gid=0&single=true&output=csv';
 
     const dataState = {
@@ -553,8 +554,7 @@
           }
         }
         if (imgs.length) dataState.images = imgs;
-        const DRIVE_PROXY_URL = 'https://script.google.com/macros/s/AKfycby005UjW4qkTK5KHfeFYGWQ280NQ8iAOFr5x9K9ax-jd6TU1ps0VB9r9f8lYOV2D57KRw/exec';
-
+    
     function extractDriveId(src) {
       const s = String(src || '');
       const m1 = s.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
