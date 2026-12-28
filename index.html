@@ -1220,7 +1220,12 @@
         `;
         return;
       }
-      const top = getSortedNews().slice(0, 3);
+      const limitRaw = String((state.settings && state.settings.home_news_limit) || '').trim().toLowerCase();
+      const sorted = getSortedNews();
+      const top = (limitRaw === 'all' || limitRaw === '0')
+        ? sorted
+        : sorted.slice(0, parseInt(limitRaw, 10) || 6);
+      container.classList.add('max-h-[340px]', 'overflow-y-auto', 'pr-1');
       container.innerHTML = top.map((item, idx) => {
         const imgUrl = toDriveImageUrl(item.image_url);
         return `
