@@ -297,6 +297,13 @@
       </div>
       พัฒนาต้นแบบโดย <span class="font-semibold text-theme-900">นายเกรียงไกร กำเนิดมงคล</span> นวก.สาธารณสุขปฏิบัติการ รพ.สต.บ้านสะจุก`;
 
+    function dynamicBodyClass(base = 'text-center') {
+      const len = String(dataState.body || '').trim().length;
+      if (len > 450) return `${base} text-[13.5px] leading-[1.7]`;
+      if (len > 260) return `${base} text-[14.5px] leading-[1.8]`;
+      return `${base} text-[16px] leading-[1.9]`;
+    }
+
     function renderTemplate1() {
       // Classic Thai Government Wave PR Newsletter (exact match to sample)
       return `
@@ -333,16 +340,18 @@
               </div>
             </div>
           </header>
-          <div class="mt-6 flex justify-center">
-            <h2 class="topic-pill inline-flex min-w-[260px] max-w-full items-center justify-center rounded-full px-10 py-2.5 text-center text-[26px] font-extrabold text-white">${escapeHtml(dataState.title)}</h2>
+          <div class="flex flex-1 flex-col justify-center py-4 gap-5">
+            <div class="flex justify-center">
+              <h2 class="topic-pill inline-flex min-w-[260px] max-w-full items-center justify-center rounded-full px-10 py-2.5 text-center text-[26px] font-extrabold text-white">${escapeHtml(dataState.title)}</h2>
+            </div>
+            <section class="grid grid-cols-12 gap-3.5">
+              ${dynamicGalleryHtml('photo-frame rounded-2xl', 'classic')}
+            </section>
+            <section class="px-4">
+              <div class="whitespace-pre-line font-medium text-slate-900 ${dynamicBodyClass('text-center')}">${escapeHtml(dataState.body)}</div>
+            </section>
           </div>
-          <section class="mt-6 grid grid-cols-12 gap-3.5">
-            ${dynamicGalleryHtml('photo-frame rounded-2xl', 'classic')}
-          </section>
-          <section class="mt-6 px-4">
-            <div class="whitespace-pre-line text-center text-[15px] font-medium leading-[1.85] text-slate-900">${escapeHtml(dataState.body)}</div>
-          </section>
-          <footer class="mt-auto pt-4 text-center text-[10px] text-slate-500">${CREDIT_HTML}</footer>
+          <footer class="pt-2 text-center text-[10px] text-slate-500">${CREDIT_HTML}</footer>
         </div>
       `;
     }
@@ -520,13 +529,41 @@
           if (map[`image_${i}`]) imgs.push(map[`image_${i}`]);
         }
         if (imgs.length) dataState.images = imgs;
-        document.getElementById('savePngBtn').addEventListener('click', async () => {
+        const DRIVE_PROXY_URL = 'https://script.google.com/macros/s/AKfycby005UjW4qkTK5KHfeFYGWQ280NQ8iAOFr5x9K9ax-jd6TU1ps0VB9r9f8lYOV2D57KRw/exec';
+
+    function extractDriveId(src) {
+      const s = String(src || '');
+      const m1 = s.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      return m1 ? m1[1] : (m2 ? m2[1] : '');
+    }
+
+    document.getElementById('savePngBtn').addEventListener('click', async () => {
       const btn = document.getElementById('savePngBtn');
       const target = document.getElementById('a4Canvas');
       const oldText = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = 'กำลังสร้างรูป...';
+      btn.textContent = 'กำลังแปลงรูปและสร้าง PNG...';
+      const backups = [];
       try {
+        // Convert all Google Drive images to Base64 via Apps Script proxy (zero CORS!)
+        const imgs = Array.from(target.querySelectorAll('img'));
+        await Promise.all(imgs.map(async (img) => {
+          const orig = img.getAttribute('src') || '';
+          if (!orig || orig.startsWith('data:')) return;
+          const id = extractDriveId(orig);
+          if (!id) return;
+          try {
+            const res = await fetch(DRIVE_PROXY_URL + '?id=' + encodeURIComponent(id));
+            const json = await res.json();
+            if (json && json.ok && json.dataUrl) {
+              backups.push({ img, orig });
+              img.src = json.dataUrl;
+              await new Promise((r) => { img.onload = r; img.onerror = r; setTimeout(r, 800); });
+            }
+          } catch (e) {}
+        }));
+
         const canvas = await html2canvas(target, {
           scale: 2,
           useCORS: true,
@@ -538,8 +575,9 @@
         link.href = canvas.toDataURL('image/png');
         link.click();
       } catch (err) {
-        alert('ไม่สามารถบันทึกเป็นรูปภาพได้เนื่องจากรูปภาพจาก Google Drive ติดสิทธิ์ CORS แนะนำให้กด “พิมพ์ / PDF” แทนครับ');
+        alert('ไม่สามารถบันทึกเป็นรูปภาพได้: ' + err.message);
       } finally {
+        backups.forEach((b) => { b.img.src = b.orig; });
         btn.disabled = false;
         btn.innerHTML = oldText;
         lucide.createIcons();
