@@ -63,6 +63,9 @@
         radial-gradient(rgb(var(--theme-300) / 0.35) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 22px 22px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      border: 6px solid rgb(var(--theme-900));
+      outline: 2px solid #d8b96a;
+      outline-offset: -10px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -307,10 +310,10 @@
     function renderTemplate1() {
       // Classic Thai Government Wave PR Newsletter (exact match to sample)
       return `
-        <svg class="pointer-events-none absolute top-0 left-0 w-full h-[210px] z-0" viewBox="0 0 800 220" preserveAspectRatio="none">
-          <path d="M0,0 L800,0 L800,130 C640,35 390,15 195,95 C105,132 45,155 0,190 Z" fill="#d8b96a" opacity="0.65"></path>
-          <path d="M0,0 L800,0 L800,108 C655,22 395,5 185,78 C95,108 42,132 0,168 Z" style="fill: rgb(var(--theme-900))" opacity="0.92"></path>
-          <path d="M0,0 L560,0 C390,15 215,52 95,120 C45,148 18,175 0,198 Z" style="fill: rgb(var(--theme-800))" opacity="0.45"></path>
+        <svg class="pointer-events-none absolute top-0 left-0 w-full h-[225px] z-0" viewBox="0 0 800 225" preserveAspectRatio="none">
+          <path d="M0,0 L800,0 L800,155 C620,105 420,125 220,175 C120,198 50,208 0,215 Z" fill="#d8b96a" opacity="0.82"></path>
+          <path d="M0,0 L800,0 L800,135 C615,85 415,105 215,155 C115,178 48,188 0,196 Z" style="fill: rgb(var(--theme-900))" opacity="0.96"></path>
+          <path d="M0,0 L540,0 C380,45 210,85 85,155 C35,180 12,190 0,200 Z" style="fill: rgb(var(--theme-800))" opacity="0.5"></path>
         </svg>
         <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-[140px] z-0" viewBox="0 0 800 150" preserveAspectRatio="none">
           <path d="M0,150 L0,40 C120,75 240,115 390,135 L800,150 Z" style="fill: rgb(var(--theme-900))" opacity="0.16"></path>
@@ -325,12 +328,14 @@
                 <div class="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-[#d8b96a] bg-white shadow-lg">${logoHtml('h-12 w-12 text-theme-900')}</div>
                 <div class="pt-1">
                   <h1 class="text-[40px] font-extrabold leading-none text-white drop-shadow">จดหมายข่าว</h1>
-                  <div class="mt-1 text-[26px] font-bold leading-tight text-theme-900">ประชาสัมพันธ์</div>
-                  <div class="mt-1 text-[15.5px] font-bold text-theme-950">${escapeHtml(dataState.org_name)}</div>
-                  <div class="text-[13px] font-semibold text-theme-900">${escapeHtml(dataState.affiliation)}</div>
+                  <div class="mt-1 text-[26px] font-bold leading-tight text-[#f3e5ab] drop-shadow-sm">ประชาสัมพันธ์</div>
+                  <div class="mt-2 inline-block rounded-xl border border-[#d8b96a]/70 bg-theme-950/80 px-3.5 py-1.5 shadow-sm backdrop-blur-sm">
+                    <div class="text-[16.5px] font-extrabold leading-snug text-white">${escapeHtml(dataState.org_name)}</div>
+                    <div class="text-[13.5px] font-semibold text-[#f3e5ab]">${escapeHtml(dataState.affiliation)}</div>
+                  </div>
                 </div>
               </div>
-              <div class="mt-3"><span class="topic-pill inline-flex rounded-full px-6 py-1.5 text-[14.5px] font-semibold text-white">${escapeHtml(dataState.issue_text)}</span></div>
+              <div class="mt-3"><span class="topic-pill inline-flex items-center gap-2 rounded-full px-5 py-1.5 text-[14.5px] font-semibold text-white"><i data-lucide="calendar-days" class="h-4 w-4 text-[#f3e5ab]"></i>${escapeHtml(dataState.issue_text)}</span></div>
             </div>
             <div class="flex w-[190px] shrink-0 flex-col items-center">
               <div class="flex h-[126px] w-[126px] items-center justify-center rounded-full p-1 bg-white/20 backdrop-blur-sm">${directorPhotoHtml('w-28', 'h-28')}</div>
@@ -342,7 +347,12 @@
           </header>
           <div class="flex flex-1 flex-col justify-center py-4 gap-5">
             <div class="flex justify-center">
-              <h2 class="topic-pill inline-flex min-w-[260px] max-w-full items-center justify-center rounded-full px-10 py-2.5 text-center text-[26px] font-extrabold text-white">${escapeHtml(dataState.title)}</h2>
+              <div class="relative inline-flex max-w-full items-center">
+              <div class="gold-badge relative z-10 -mr-6 flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full shadow-lg -rotate-12">
+                <i data-lucide="megaphone" class="h-10 w-10 text-theme-950"></i>
+              </div>
+              <h2 class="topic-pill inline-flex min-w-[260px] max-w-full items-center justify-center rounded-full py-2.5 pl-10 pr-9 text-center text-[26px] font-extrabold text-white">${escapeHtml(dataState.title)}</h2>
+            </div>
             </div>
             <section class="grid grid-cols-12 gap-3.5">
               ${dynamicGalleryHtml('photo-frame rounded-2xl', 'classic')}
@@ -525,8 +535,22 @@
           if (map[k] !== undefined && map[k] !== '') dataState[k] = map[k];
         });
         const imgs = [];
-        for (let i = 1; i <= 5; i++) {
-          if (map[`image_${i}`]) imgs.push(map[`image_${i}`]);
+        const folderLink = (map.images_folder || map.picture_folder || '').trim();
+        if (folderLink) {
+          const fm = folderLink.match(/folders\/([a-zA-Z0-9_-]{10,})/) || folderLink.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+          const fid = fm ? fm[1] : folderLink;
+          try {
+            const fres = await fetch(DRIVE_PROXY_URL + '?folderId=' + encodeURIComponent(fid));
+            const fjson = await fres.json();
+            if (fjson && fjson.ok && Array.isArray(fjson.urls) && fjson.urls.length) {
+              imgs.push(...fjson.urls.slice(0, 5));
+            }
+          } catch (e) {}
+        }
+        if (!imgs.length) {
+          for (let i = 1; i <= 5; i++) {
+            if (map[`image_${i}`]) imgs.push(map[`image_${i}`]);
+          }
         }
         if (imgs.length) dataState.images = imgs;
         const DRIVE_PROXY_URL = 'https://script.google.com/macros/s/AKfycby005UjW4qkTK5KHfeFYGWQ280NQ8iAOFr5x9K9ax-jd6TU1ps0VB9r9f8lYOV2D57KRw/exec';
