@@ -556,10 +556,10 @@
           <div class="rounded-2xl border border-purple-200 bg-white p-6 shadow-sm">
             <div class="flex items-center gap-2.5 text-purple-800">
               <i data-lucide="landmark" class="h-5 w-5"></i>
-              <h2 class="text-lg font-bold text-purple-950">วิสัยทัศน์ อบจ.น่าน</h2>
+              <h2 id="visionTitle" class="text-lg font-bold text-purple-950">วิสัยทัศน์ อบจ.น่าน</h2>
             </div>
-            <p class="mt-2 text-sm text-slate-600">น่านหนึ่งเดียว นำไปสู่ 5 มิติเป้าหมาย ได้แก่</p>
-            <div class="mt-3 flex flex-wrap gap-2">
+            <p id="visionSubtitle" class="mt-2 text-sm text-slate-600">น่านหนึ่งเดียว นำไปสู่ 5 มิติเป้าหมาย ได้แก่</p>
+            <div id="visionTags" class="mt-3 flex flex-wrap gap-2">
               <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-900">น่านน่าอยู่</span>
               <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-900">น่านน่ากิน</span>
               <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-900">น่านน่าเที่ยว</span>
@@ -1691,6 +1691,17 @@
       setTxt('heroAffiliation', cfg.affiliation);
       setTxt('heroOpenHours', cfg.open_hours);
       setTxt('heroCoverageText', cfg.coverage_text);
+      setTxt('visionTitle', cfg.vision_title);
+      setTxt('visionSubtitle', cfg.vision_subtitle);
+      if (cfg.vision_tags) {
+        const vt = document.getElementById('visionTags');
+        if (vt) {
+          const tags = String(cfg.vision_tags).split(',').map((t) => t.trim()).filter(Boolean);
+          if (tags.length) {
+            vt.innerHTML = tags.map((t) => `<span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-900">${escapeHtml(t)}</span>`).join('');
+          }
+        }
+      }
       if (cfg.slogan) {
         setTxt('heroSlogan', `“${cfg.slogan.replace(/^[“"]+|[”"]+$/g, '')}”`);
       }
