@@ -535,7 +535,7 @@
           if (map[k] !== undefined && map[k] !== '') dataState[k] = map[k];
         });
         const imgs = [];
-        const folderLink = (map.images_folder || map.picture_folder || '').trim();
+        const folderLink = (map.images_folder || map.picture_folder || '1RgdzcoAFfJxHaFn85x_7_057iDOghF4h').trim();
         if (folderLink) {
           const fm = folderLink.match(/folders\/([a-zA-Z0-9_-]{10,})/) || folderLink.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
           const fid = fm ? fm[1] : folderLink;
