@@ -422,22 +422,27 @@
         </header>
         <div class="flex flex-1 flex-col px-7 py-6">
           <div class="grid flex-1 grid-cols-12 gap-5">
-            <!-- Left Column: Photos (Dynamic) -->
-            <div class="col-span-7 grid grid-cols-12 content-start gap-3">
-              ${dynamicGalleryHtml('rounded-2xl border border-theme-200 shadow-sm', 'classic')}
+            <!-- Left Column: Photos (Dynamic) + Director Card to balance height -->
+            <div class="col-span-7 flex flex-col justify-between gap-4">
+              <div class="grid grid-cols-12 gap-3">
+                ${dynamicGalleryHtml('rounded-2xl border border-theme-200 shadow-sm', 'classic')}
+              </div>
+              <div class="mt-auto flex items-center gap-4 rounded-2xl border border-theme-200 bg-white p-4 shadow-sm">
+                <div class="flex h-[120px] w-[120px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-theme-50/50 shadow-sm">${directorPhotoHtml('w-28', 'h-28')}</div>
+                <div>
+                  <div class="text-xs font-semibold text-theme-700">ผู้รับผิดชอบ / ผู้อำนวยการ</div>
+                  <div class="mt-0.5 text-base font-extrabold text-theme-950">${escapeHtml(dataState.director_name)}</div>
+                  <div class="text-xs font-medium text-theme-800">${escapeHtml(dataState.director_role)}</div>
+                </div>
+              </div>
             </div>
-            <!-- Right Column: Narrative + Director Card -->
-            <div class="col-span-5 flex flex-col gap-4">
+            <!-- Right Column: Narrative -->
+            <div class="col-span-5 flex flex-col">
               <div class="flex-1 rounded-2xl border border-theme-100 bg-theme-50/40 p-4">
                 <div class="mb-2 inline-flex items-center gap-1.5 text-xs font-bold text-theme-900">
                   <i data-lucide="newspaper" class="h-4 w-4 text-theme-700"></i>รายละเอียดกิจกรรม
                 </div>
                 <div class="whitespace-pre-line text-slate-800 ${dynamicBodyClass('text-left')}">${escapeHtml(dataState.body)}</div>
-              </div>
-              <div class="rounded-2xl border border-theme-200 bg-white p-4 text-center shadow-sm">
-                <div class="mx-auto flex h-[155px] w-[155px] items-center justify-center overflow-hidden rounded-full bg-theme-50/50 shadow-sm">${directorPhotoHtml('w-36', 'h-36')}</div>
-                <div class="mt-2.5 text-sm font-bold text-theme-950">${escapeHtml(dataState.director_name)}</div>
-                <div class="text-xs font-medium text-theme-800">${escapeHtml(dataState.director_role)}</div>
               </div>
             </div>
           </div>
