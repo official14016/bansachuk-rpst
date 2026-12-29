@@ -332,9 +332,9 @@
                 <div class="pt-1">
                   <h1 class="text-[40px] font-extrabold leading-none text-white drop-shadow">จดหมายข่าว</h1>
                   <div class="mt-1 text-[26px] font-bold leading-tight text-[#f3e5ab] drop-shadow-sm">ประชาสัมพันธ์</div>
-                  <div class="mt-2 inline-block rounded-xl border border-[#d8b96a]/70 bg-theme-950/80 px-3.5 py-1.5 shadow-sm backdrop-blur-sm">
-                    <div class="text-[16.5px] font-extrabold leading-snug text-white">${escapeHtml(dataState.org_name)}</div>
-                    <div class="text-[13.5px] font-semibold text-[#f3e5ab]">${escapeHtml(dataState.affiliation)}</div>
+                  <div class="mt-2 inline-block rounded-xl px-3.5 py-1.5" style="position:relative; z-index:30; border:1.5px solid #d8b96a; background-color: rgb(var(--theme-950));">
+                    <div class="text-[16.5px] font-extrabold leading-snug" style="color:#ffffff; position:relative; z-index:31;">${escapeHtml(dataState.org_name)}</div>
+                    <div class="text-[13.5px] font-semibold" style="color:#f3e5ab; position:relative; z-index:31;">${escapeHtml(dataState.affiliation)}</div>
                   </div>
                 </div>
               </div>
@@ -384,7 +384,7 @@
               </div>
             </div>
             <div class="flex shrink-0 items-center gap-2.5 rounded-xl border border-theme-100 bg-theme-50/60 p-2">
-              <div class="h-14 w-12 overflow-hidden rounded-lg bg-white">${directorPhotoHtml('w-12', 'h-14')}</div>
+              <div class="h-[80px] w-[80px] shrink-0 overflow-hidden rounded-full bg-white">${directorPhotoHtml('w-20', 'h-20')}</div>
               <div class="pr-1 text-right">
                 <div class="text-[11px] font-bold text-theme-950">${escapeHtml(dataState.director_name)}</div>
                 <div class="text-[10px] text-theme-800">${escapeHtml(dataState.director_role)}</div>
@@ -398,7 +398,7 @@
             ${dynamicGalleryHtml('rounded-2xl border border-theme-100 shadow-sm', 'modern')}
           </section>
           <section class="mt-5 rounded-2xl border border-theme-100 bg-theme-50/50 p-5">
-            <div class="whitespace-pre-line text-[14.5px] leading-[1.85] text-slate-800">${escapeHtml(dataState.body)}</div>
+            <div class="whitespace-pre-line text-slate-800 ${dynamicBodyClass('text-left')}">${escapeHtml(dataState.body)}</div>
           </section>
           <footer class="mt-auto border-t border-theme-100 pt-3 text-center text-[10px] text-slate-500">${CREDIT_HTML}</footer>
         </div>
@@ -432,10 +432,10 @@
                 <div class="mb-2 inline-flex items-center gap-1.5 text-xs font-bold text-theme-900">
                   <i data-lucide="newspaper" class="h-4 w-4 text-theme-700"></i>รายละเอียดกิจกรรม
                 </div>
-                <div class="whitespace-pre-line text-[14px] leading-[1.9] text-slate-800">${escapeHtml(dataState.body)}</div>
+                <div class="whitespace-pre-line text-slate-800 ${dynamicBodyClass('text-left')}">${escapeHtml(dataState.body)}</div>
               </div>
               <div class="rounded-2xl border border-theme-200 bg-white p-4 text-center shadow-sm">
-                <div class="mx-auto flex h-[150px] w-[125px] items-end justify-center overflow-hidden rounded-xl bg-theme-50/50">${directorPhotoHtml('w-24', 'h-32')}</div>
+                <div class="mx-auto flex h-[155px] w-[155px] items-center justify-center overflow-hidden rounded-full bg-theme-50/50 shadow-sm">${directorPhotoHtml('w-36', 'h-36')}</div>
                 <div class="mt-2.5 text-sm font-bold text-theme-950">${escapeHtml(dataState.director_name)}</div>
                 <div class="text-xs font-medium text-theme-800">${escapeHtml(dataState.director_role)}</div>
               </div>
@@ -462,13 +462,13 @@
                 </div>
               </header>
               <section class="mt-5 grid grid-cols-12 gap-3">
-                ${dynamicGalleryHtml('photo-frame rounded-2xl', 'poster')}
+                ${dynamicGalleryHtml('photo-frame rounded-[32px]', 'poster')}
               </section>
               <section class="mt-5 rounded-xl border border-theme-100 bg-theme-50/40 px-5 py-4">
-                <div class="whitespace-pre-line text-center text-[14.5px] leading-[1.85] text-slate-800">${escapeHtml(dataState.body)}</div>
+                <div class="whitespace-pre-line text-slate-800 ${dynamicBodyClass('text-center')}">${escapeHtml(dataState.body)}</div>
               </section>
               <div class="mt-5 flex items-center justify-center gap-3">
-                <div class="h-16 w-14 overflow-hidden rounded-lg border border-[#c9a654] bg-white">${directorPhotoHtml('w-14', 'h-16')}</div>
+                <div class="h-[92px] w-[92px] shrink-0 overflow-hidden rounded-full bg-white shadow-md">${directorPhotoHtml('w-24', 'h-24')}</div>
                 <div class="text-left">
                   <div class="text-sm font-bold text-theme-950">${escapeHtml(dataState.director_name)}</div>
                   <div class="text-xs font-semibold text-theme-800">${escapeHtml(dataState.director_role)}</div>
